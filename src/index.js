@@ -126,10 +126,12 @@ if (url.pathname === "/api/quiz/current" && request.method === "GET") {
     return respond({
       success: true,
       quiz: quiz ? {
-        question_id: quiz.question_id,
-        question: quiz.question,
-        next_change: quiz.next_change
-      } : null
+  question_id: quiz.question_id,
+  question: quiz.question,
+  correct_answer: quiz.correct_answer,
+  phase: quiz.phase,
+  next_change: quiz.next_change
+} : null
     });
   } catch (error) {
     return respond({
