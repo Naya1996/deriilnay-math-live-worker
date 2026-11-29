@@ -57,7 +57,9 @@ async function sendQuestion(){
   );
 
   const data=await response.json();
-  status.textContent=data.message||JSON.stringify(data);
+  status.textContent =
+  (data.message || "Tidak ada pesan") +
+  (data.error ? " | Detail: " + data.error : "");
  }catch(error){
   status.textContent="Gagal terhubung ke server.";
  }
