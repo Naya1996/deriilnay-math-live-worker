@@ -295,6 +295,62 @@ body.live-mode #hostToggle {
     margin: 5px auto;
   }
 } 
+  /* DERiiLNAY PORTRAIT LIVE 9:16 */
+
+@media (orientation: portrait) {
+  body.live-mode {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body.live-mode header {
+    padding: 12px 8px;
+  }
+
+  body.live-mode header h1 {
+    font-size: 22px;
+  }
+
+  body.live-mode .container {
+    width: 100%;
+    max-width: 100%;
+    padding: 8px;
+  }
+
+  body.live-mode .live-screen {
+    width: 100%;
+    padding: 18px 10px;
+  }
+
+  body.live-mode .level {
+    margin-top: 12px;
+  }
+
+  body.live-mode .question {
+    font-size: clamp(34px, 10vw, 52px);
+    margin: 22px 0;
+  }
+
+  body.live-mode .timer {
+    font-size: 48px;
+  }
+
+  body.live-mode .answer {
+    font-size: 24px;
+    margin: 12px 0;
+  }
+
+  body.live-mode .scoreboard {
+    width: 100%;
+    max-width: 100%;
+    margin: 10px auto;
+  }
+
+  body.live-mode footer,
+  body.live-mode .control {
+    display: none;
+  }
+}
 </style>
 </head>
 
