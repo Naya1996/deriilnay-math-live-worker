@@ -613,6 +613,8 @@ async function testServerConnection() {
     console.error("Gagal mengambil soal:", error);
   }
 }
+  loadAutomaticQuestion();
+setInterval(loadAutomaticQuestion, 30000);
 </script>
 
 </body>
