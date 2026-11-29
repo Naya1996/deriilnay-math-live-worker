@@ -594,25 +594,47 @@ async function testServerConnection() {
   async function loadAutomaticQuestion() {
   try {
     const response = await fetch(
-      "https://deriilnay-math-live-worker.nurulinayah-teknik.workers.dev/api/quiz/current"
+      "https://deriilnay-math-live-worker.nurulinayah-teknik.workers.dev/api/quiz/current",
+      { cache: "no-store" }
     );
 
     const data = await response.json();
 
     if (!data.success || !data.quiz) return;
 
-    document.getElementById("question").textContent =
-      data.quiz.question;
+    const quiz = data.quiz;
 
-    document.getElementById("answer").style.display = "none";
-    document.getElementById("answer").textContent = "";
-    document.getElementById("status").textContent =
-      "JAWAB DI KOMENTAR!";
+    const questionEl = document.getElementById("question");
+    const answerEl = document.getElementById("answer");
+
+    if (questionEl.dataset.questionId !== quiz.question_id) {
+      questionEl.dataset.questionId = quiz.question_id;
+      questionEl.textContent = quiz.question;
+    }
+
+    if (quiz.phase === "answer") {
+      answerEl.textContent = "JAWABAN: " + quiz.correct_answer;
+      answerEl.style.display = "block";
+
+      document.getElementById("status").textContent =
+        "JAWABAN BENAR!";
+    } else {
+      answerEl.style.display = "none";
+      answerEl.textContent = "";
+
+      document.getElementById("status").textContent =
+        "JAWAB DI KOMENTAR!";
+    }
 
     document.getElementById("level").textContent =
       "SOAL OTOMATIS DARI BANK SOAL";
 
-    resetTimer();
+    const remaining = Math.max(
+      0,
+      Math.ceil((quiz.next_change - Date.now()) / 1000)
+    );
+
+    document.getElementById("timer").textContent = remaining;
 
   } catch (error) {
     console.error("Gagal mengambil soal:", error);
