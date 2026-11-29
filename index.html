@@ -586,6 +586,33 @@ async function testServerConnection() {
     result.textContent = "Koneksi gagal: " + error.message;
   }
 }
+  async function loadAutomaticQuestion() {
+  try {
+    const response = await fetch(
+      "https://deriilnay-math-live-worker.nurulinayah-teknik.workers.dev/api/quiz/current"
+    );
+
+    const data = await response.json();
+
+    if (!data.success || !data.quiz) return;
+
+    document.getElementById("question").textContent =
+      data.quiz.question;
+
+    document.getElementById("answer").style.display = "none";
+    document.getElementById("answer").textContent = "";
+    document.getElementById("status").textContent =
+      "JAWAB DI KOMENTAR!";
+
+    document.getElementById("level").textContent =
+      "SOAL OTOMATIS DARI BANK SOAL";
+
+    resetTimer();
+
+  } catch (error) {
+    console.error("Gagal mengambil soal:", error);
+  }
+}
 </script>
 
 </body>
