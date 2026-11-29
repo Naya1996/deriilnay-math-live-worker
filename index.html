@@ -354,19 +354,20 @@ body.live-mode #hostToggle {
  
 /* DERiiLNAY LANDSCAPE LIVE MODE */
 
+
 @media (orientation: landscape) {
   body.live-mode {
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow: hidden;
   }
 
   body.live-mode header {
-    padding: 5px;
+    padding: 4px;
   }
 
   body.live-mode header h1 {
-    font-size: 18px;
-    margin: 3px;
+    font-size: 16px;
+    margin: 2px;
   }
 
   body.live-mode header p {
@@ -374,44 +375,49 @@ body.live-mode #hostToggle {
   }
 
   body.live-mode .container {
+    position: relative;
     width: 100%;
     max-width: 100%;
-    padding: 5px 10px;
+    padding: 5px 3%;
+    box-sizing: border-box;
   }
 
   body.live-mode .live-screen {
-    width: 65%;
+    width: 60%;
+    max-width: 60%;
     min-height: 0;
-    padding: 12px;
+    padding: 10px;
     margin: 0;
+    box-sizing: border-box;
   }
 
   body.live-mode .question {
-    font-size: clamp(35px, 6vw, 60px);
-    margin: 12px 0;
+    font-size: clamp(30px, 5vw, 52px);
+    margin: 10px 0;
   }
 
   body.live-mode .timer {
-    font-size: 42px;
+    font-size: 38px;
   }
 
   body.live-mode .answer {
-    font-size: 22px;
+    font-size: 20px;
     margin: 5px;
   }
 
   body.live-mode .scoreboard {
     position: absolute;
-    top: 65px;
-    right: 10px;
-    width: 32%;
-    max-width: none;
+    top: 60px;
+    right: 3%;
+    width: 30%;
+    max-width: 30%;
     margin: 0;
     padding: 8px;
+    box-sizing: border-box;
   }
 
   body.live-mode .scoreboard h2 {
-    font-size: 16px;
+    font-size: 15px;
     margin: 4px;
   }
 
@@ -420,6 +426,7 @@ body.live-mode #hostToggle {
     display: none;
   }
 }
+
  
 </style>
 </head>
