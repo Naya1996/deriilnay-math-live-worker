@@ -14,7 +14,10 @@ export default {
       Response.json(data, { status, headers });
 // SISTEM SOAL OTOMATIS SETIAP 30 DETIK
 const getAutomaticQuiz = async () => {
-  const interval = 30;
+  const questionDuration = 30;
+  const answerDuration = 5;
+  const cycleDuration = 35;
+
   const bank = await env.DB.prepare(`
     SELECT id, question, correct_answer
     FROM question_bank
@@ -26,15 +29,24 @@ const getAutomaticQuiz = async () => {
 
   if (questions.length === 0) return null;
 
-  const slot = Math.floor(Date.now() / (interval * 1000));
+  const now = Date.now();
+  const slot = Math.floor(now / (cycleDuration * 1000));
+  const elapsed = Math.floor(
+    (now % (cycleDuration * 1000)) / 1000
+  );
+
   const index = slot % questions.length;
   const selected = questions[index];
+
+  const showingAnswer = elapsed >= questionDuration;
 
   return {
     question_id: `auto-${selected.id}-${slot}`,
     question: selected.question,
     correct_answer: selected.correct_answer,
-    next_change: (slot + 1) * interval * 1000
+    phase: showingAnswer ? "answer" : "question",
+    next_change: (slot * cycleDuration +
+      (showingAnswer ? cycleDuration : questionDuration)) * 1000
   };
 };
     if (request.method === "OPTIONS") {
