@@ -196,6 +196,55 @@ body.live-mode .control {
   padding: 8px;
   border-bottom: 1px solid #ffffff22;
 } 
+  /* LANDSCAPE TIKTOK LIVE 16:9 */
+
+@media (orientation: landscape) {
+  body.live-mode {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body.live-mode header {
+    padding: 8px;
+  }
+
+  body.live-mode header h1 {
+    font-size: 20px;
+  }
+
+  body.live-mode header p {
+    margin: 4px 0;
+  }
+
+  body.live-mode .container {
+    max-width: 100%;
+    width: 100%;
+    padding: 8px 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+    align-items: start;
+  }
+
+  body.live-mode .live-screen {
+    min-height: 65vh;
+    padding: 20px;
+  }
+
+  body.live-mode .question {
+    font-size: clamp(40px, 7vw, 80px);
+    margin: 20px 0;
+  }
+
+  body.live-mode .timer {
+    font-size: 48px;
+  }
+
+  body.live-mode .scoreboard {
+    width: 100%;
+    margin: 0;
+  }
+}
 </style>
 </head>
 
