@@ -129,6 +129,7 @@ if (url.pathname === "/api/quiz/current" && request.method === "GET") {
 }
     
 
+   
     // ADMIN MEMBUAT SOAL
     if (url.pathname === "/api/admin/question" && request.method === "POST") {
       if (!env.ADMIN_TOKEN) {
@@ -152,7 +153,11 @@ if (url.pathname === "/api/quiz/current" && request.method === "GET") {
         const data = await request.json();
 
         const question = String(data.question || "").trim();
-        const answer = String(data.correct_answer || "").trim();
+        const answer = String(
+          data.correct_answer || data.answer || ""
+        ).trim();
+
+        const level = String(data.level || "easy").toLowerCase();
 
         if (!question || !answer) {
           return respond({
@@ -161,8 +166,23 @@ if (url.pathname === "/api/quiz/current" && request.method === "GET") {
           }, 400);
         }
 
+        if (!["easy", "medium", "hard", "extreme"].includes(level)) {
+          return respond({
+            success: false,
+            message: "Level soal tidak valid"
+          }, 400);
+        }
+
         const questionId = crypto.randomUUID();
 
+        // SIMPAN KE BANK SOAL SQL
+        await env.DB.prepare(`
+          INSERT INTO question_bank
+            (question, correct_answer, level, is_enabled)
+          VALUES (?, ?, ?, 1)
+        `).bind(question, answer, level).run();
+
+        // AKTIFKAN SOAL
         await env.DB.prepare(`
           INSERT INTO quiz_state
             (id, question_id, question, correct_answer, is_active, updated_at)
@@ -177,9 +197,10 @@ if (url.pathname === "/api/quiz/current" && request.method === "GET") {
 
         return respond({
           success: true,
-          message: "Soal berhasil diaktifkan",
+          message: "Soal berhasil disimpan ke Bank Soal dan diaktifkan",
           question_id: questionId
         });
+
       } catch (error) {
         return respond({
           success: false,
@@ -188,6 +209,7 @@ if (url.pathname === "/api/quiz/current" && request.method === "GET") {
         }, 500);
       }
     }
+ 
 
     // PESERTA MENGIRIM JAWABAN
     if (url.pathname === "/api/answer" && request.method === "POST") {
