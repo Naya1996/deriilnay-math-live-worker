@@ -261,6 +261,40 @@ body.live-mode .control {
     padding: 5px;
   }
 }
+ /* DERiiLNAY LIVE DISPLAY */
+
+body.live-mode footer {
+  display: none;
+}
+
+body.live-mode .scoreboard {
+  margin: 10px auto;
+  width: 95%;
+  max-width: 900px;
+}
+
+body.live-mode #hostToggle {
+  opacity: 0.65;
+}
+
+@media (orientation: landscape) {
+  body.live-mode .live-screen {
+    padding: 8px;
+  }
+
+  body.live-mode .question {
+    margin: 5px 0;
+    font-size: clamp(38px, 6vw, 65px);
+  }
+
+  body.live-mode .timer {
+    font-size: 42px;
+  }
+
+  body.live-mode .scoreboard {
+    margin: 5px auto;
+  }
+} 
 </style>
 </head>
 
