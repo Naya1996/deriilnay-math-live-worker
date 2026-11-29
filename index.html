@@ -351,6 +351,76 @@ body.live-mode #hostToggle {
     display: none;
   }
 }
+ 
+/* DERiiLNAY LANDSCAPE LIVE MODE */
+
+@media (orientation: landscape) {
+  body.live-mode {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body.live-mode header {
+    padding: 5px;
+  }
+
+  body.live-mode header h1 {
+    font-size: 18px;
+    margin: 3px;
+  }
+
+  body.live-mode header p {
+    display: none;
+  }
+
+  body.live-mode .container {
+    width: 100%;
+    max-width: 100%;
+    padding: 5px 10px;
+  }
+
+  body.live-mode .live-screen {
+    width: 65%;
+    min-height: 0;
+    padding: 12px;
+    margin: 0;
+  }
+
+  body.live-mode .question {
+    font-size: clamp(35px, 6vw, 60px);
+    margin: 12px 0;
+  }
+
+  body.live-mode .timer {
+    font-size: 42px;
+  }
+
+  body.live-mode .answer {
+    font-size: 22px;
+    margin: 5px;
+  }
+
+  body.live-mode .scoreboard {
+    position: absolute;
+    top: 65px;
+    right: 10px;
+    width: 32%;
+    max-width: none;
+    margin: 0;
+    padding: 8px;
+  }
+
+  body.live-mode .scoreboard h2 {
+    font-size: 16px;
+    margin: 4px;
+  }
+
+  body.live-mode footer,
+  body.live-mode .control {
+    display: none;
+  }
+}
+ 
 </style>
 </head>
 
