@@ -106,27 +106,28 @@ const getAutomaticQuiz = async () => {
       }
     }
 
-    // MENGAMBIL SOAL AKTIF
-    if (url.pathname === "/api/quiz/current" && request.method === "GET") {
-      try {
-        const quiz = await env.DB.prepare(
-          `SELECT question_id, question
-           FROM quiz_state
-           WHERE id = 1 AND is_active = 1`
-        ).first();
+    // MENGAMBIL SOAL OTOMATIS SETIAP 30 DETIK
+if (url.pathname === "/api/quiz/current" && request.method === "GET") {
+  try {
+    const quiz = await getAutomaticQuiz();
 
-        return respond({
-          success: true,
-          quiz: quiz || null
-        });
-      } catch (error) {
-        return respond({
-          success: false,
-          message: "Gagal mengambil soal",
-          error: String(error)
-        }, 500);
-      }
-    }
+    return respond({
+      success: true,
+      quiz: quiz ? {
+        question_id: quiz.question_id,
+        question: quiz.question,
+        next_change: quiz.next_change
+      } : null
+    });
+  } catch (error) {
+    return respond({
+      success: false,
+      message: "Gagal mengambil soal otomatis",
+      error: String(error)
+    }, 500);
+  }
+}
+    
 
     // ADMIN MEMBUAT SOAL
     if (url.pathname === "/api/admin/question" && request.method === "POST") {
