@@ -454,10 +454,15 @@ function startTimer() {
     seconds--;
     document.getElementById("timer").textContent = seconds;
 
-    if (seconds <= 0) {
-      clearInterval(interval);
-      document.getElementById("status").textContent = "WAKTU HABIS!";
-    }
+   if (seconds <= 0) {
+  clearInterval(interval);
+
+  document.getElementById("status").textContent = "SOAL BERIKUTNYA...";
+
+  loadAutomaticQuestion().then(() => {
+    startTimer();
+  });
+} 
   },1000);
 }
 
