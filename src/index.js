@@ -12,7 +12,31 @@ export default {
 
     const respond = (data, status = 200) =>
       Response.json(data, { status, headers });
+// SISTEM SOAL OTOMATIS SETIAP 30 DETIK
+const getAutomaticQuiz = async () => {
+  const interval = 30;
+  const bank = await env.DB.prepare(`
+    SELECT id, question, correct_answer
+    FROM question_bank
+    WHERE is_enabled = 1
+    ORDER BY id ASC
+  `).all();
 
+  const questions = bank.results || [];
+
+  if (questions.length === 0) return null;
+
+  const slot = Math.floor(Date.now() / (interval * 1000));
+  const index = slot % questions.length;
+  const selected = questions[index];
+
+  return {
+    question_id: `auto-${selected.id}-${slot}`,
+    question: selected.question,
+    correct_answer: selected.correct_answer,
+    next_change: (slot + 1) * interval * 1000
+  };
+};
     if (request.method === "OPTIONS") {
       return new Response(null, { headers });
     }
