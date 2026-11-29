@@ -209,18 +209,15 @@ if (url.pathname === "/api/quiz/current" && request.method === "GET") {
           }, 400);
         }
 
-        const quiz = await env.DB.prepare(
-          `SELECT question_id, correct_answer
-           FROM quiz_state
-           WHERE id = 1 AND is_active = 1`
-        ).first();
+        const quiz = await getAutomaticQuiz();
 
-        if (!quiz) {
-          return respond({
-            success: false,
-            message: "Belum ada soal aktif"
-          }, 404);
-        }
+if (!quiz) {
+  return respond({
+    success: false,
+    message: "Belum ada soal di bank soal"
+  }, 404);
+}
+        
 
         const isCorrect =
           answer.toLowerCase() ===
