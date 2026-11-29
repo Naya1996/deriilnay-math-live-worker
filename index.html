@@ -196,7 +196,7 @@ body.live-mode .control {
   padding: 8px;
   border-bottom: 1px solid #ffffff22;
 } 
-  /* LANDSCAPE TIKTOK LIVE 16:9 */
+/* DERiiLNAY LANDSCAPE LIVE */
 
 @media (orientation: landscape) {
   body.live-mode {
@@ -205,7 +205,7 @@ body.live-mode .control {
   }
 
   body.live-mode header {
-    padding: 8px;
+    padding: 6px;
   }
 
   body.live-mode header h1 {
@@ -213,36 +213,52 @@ body.live-mode .control {
   }
 
   body.live-mode header p {
-    margin: 4px 0;
+    margin: 3px;
+    font-size: 10px;
   }
 
   body.live-mode .container {
     max-width: 100%;
     width: 100%;
-    padding: 8px 20px;
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 15px;
-    align-items: start;
+    padding: 8px 24px;
   }
 
   body.live-mode .live-screen {
-    min-height: 65vh;
-    padding: 20px;
+    width: 100%;
+    padding: 12px;
+    min-height: auto;
+  }
+
+  body.live-mode .level {
+    margin-top: 5px;
   }
 
   body.live-mode .question {
-    font-size: clamp(40px, 7vw, 80px);
-    margin: 20px 0;
+    font-size: clamp(38px, 6vw, 65px);
+    margin: 10px 0;
   }
 
   body.live-mode .timer {
-    font-size: 48px;
+    font-size: 45px;
+  }
+
+  body.live-mode .answer {
+    margin: 8px 0;
   }
 
   body.live-mode .scoreboard {
     width: 100%;
-    margin: 0;
+    max-width: none;
+    margin: 8px auto;
+    padding: 8px;
+  }
+
+  body.live-mode .scoreboard h2 {
+    margin: 5px;
+  }
+
+  body.live-mode footer {
+    padding: 5px;
   }
 }
 </style>
