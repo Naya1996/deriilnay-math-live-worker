@@ -224,7 +224,61 @@ if (url.pathname === "/api/quiz/current" && request.method === "GET") {
       }
     }
  
+// MENYIMPAN KOMENTAR TIKTOK
+if (url.pathname === "/api/comments" && request.method === "POST") {
+  try {
+    if (
+      request.headers.get("Authorization") !==
+      `Bearer ${env.BRIDGE_TOKEN}`
+    ) {
+      return respond({ success: false, message: "Unauthorized" }, 401);
+    }
 
+    const data = await request.json();
+    const username = String(data.username || "").trim().slice(0, 50);
+    const comment = String(data.comment || "").trim().slice(0, 300);
+
+    if (!username || !comment) {
+      return respond({ success: false, message: "Data komentar kosong" }, 400);
+    }
+
+    await env.DB.prepare(`
+      INSERT INTO live_comments (username, comment)
+      VALUES (?, ?)
+    `).bind(username, comment).run();
+
+    return respond({ success: true, message: "Komentar tersimpan" });
+  } catch (error) {
+    return respond({
+      success: false,
+      message: "Gagal menyimpan komentar",
+      error: String(error)
+    }, 500);
+  }
+}
+
+// MENGAMBIL KOMENTAR TERBARU
+if (url.pathname === "/api/comments" && request.method === "GET") {
+  try {
+    const result = await env.DB.prepare(`
+      SELECT id, username, comment, created_at
+      FROM live_comments
+      ORDER BY id DESC
+      LIMIT 30
+    `).all();
+
+    return respond({
+      success: true,
+      comments: result.results.reverse()
+    });
+  } catch (error) {
+    return respond({
+      success: false,
+      message: "Gagal mengambil komentar",
+      error: String(error)
+    }, 500);
+  }
+}
     // PESERTA MENGIRIM JAWABAN
     if (url.pathname === "/api/answer" && request.method === "POST") {
       try {
