@@ -765,6 +765,47 @@ function renderPlayers() {
 }
 displayQuestion();
   
+async function loadLeaderboard() {
+  const ranking = document.getElementById("rankingList");
+
+  try {
+    const response = await fetch(
+      "https://deriilnay-math-live-worker.nurulinayah-teknik.workers.dev/api/leaderboard",
+      { cache: "no-store" }
+    );
+
+    const data = await response.json();
+
+    if (!data.success || !Array.isArray(data.leaderboard)) {
+      return;
+    }
+
+    ranking.innerHTML = "";
+
+    if (data.leaderboard.length === 0) {
+      ranking.innerHTML = "<p>Belum ada peserta.</p>";
+      return;
+    }
+
+    data.leaderboard.forEach((player, index) => {
+      const item = document.createElement("p");
+
+      item.textContent =
+        (index + 1) + ". " +
+        player.username + " — " +
+        player.total_score + " POIN";
+
+      ranking.appendChild(item);
+    });
+
+  } catch (error) {
+    console.error("Gagal memuat leaderboard:", error);
+  }
+}
+
+loadLeaderboard();
+setInterval(loadLeaderboard, 3000);
+
 function toggleLiveMode() {
   document.body.classList.toggle("live-mode");
 
