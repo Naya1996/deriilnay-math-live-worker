@@ -482,6 +482,35 @@ body.live-mode #rankingList p {
   font-size: 12px;
   line-height: 1.3;
 }
+  /* DERiiLNAY MATH LIVE - LANDSCAPE PRO */
+
+@media (orientation: landscape) {
+  body.live-mode .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+    align-items: start;
+    gap: 18px;
+    padding: 12px 20px;
+  }
+
+  body.live-mode .live-screen {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  body.live-mode .scoreboard {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  body.live-mode #rankingList p {
+    font-size: 14px;
+  }
+}
 </style>
 </head>
 
