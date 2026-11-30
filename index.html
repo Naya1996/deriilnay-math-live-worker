@@ -958,5 +958,58 @@ async function testServerConnection() {
 setInterval(loadAutomaticQuestion, 1000);
 </script>
 <div id="liveCommentOverlay" aria-live="polite"></div>
+  <script>
+// DERiiLNAY LIVE COMMENT SYSTEM
+const commentOverlay = document.getElementById("liveCommentOverlay");
+let lastCommentId = 0;
+
+async function loadLiveComments() {
+  try {
+    const response = await fetch(
+      "https://deriilnay-math-live-worker.nurulinayah-teknik.workers.dev/api/comments",
+      { cache: "no-store" }
+    );
+
+    const data = await response.json();
+
+    if (!data.success || !Array.isArray(data.comments)) return;
+
+    data.comments.forEach(comment => {
+      const id = Number(comment.id);
+
+      if (id > lastCommentId) {
+        showComment(comment);
+        lastCommentId = id;
+      }
+    });
+
+  } catch (error) {
+    console.error("Gagal memuat komentar:", error);
+  }
+}
+
+function showComment(comment) {
+  const bubble = document.createElement("div");
+  bubble.className = "live-comment-bubble";
+
+  const username = document.createElement("strong");
+  username.textContent = "@" + comment.username + " ";
+
+  const message = document.createElement("span");
+  message.textContent = comment.comment;
+
+  bubble.append(username, message);
+  commentOverlay.appendChild(bubble);
+
+  while (commentOverlay.children.length > 5) {
+    commentOverlay.firstElementChild.remove();
+  }
+
+  setTimeout(() => bubble.remove(), 8000);
+}
+
+loadLiveComments();
+setInterval(loadLiveComments, 2000);
+</script>
 </body>
 </html>
