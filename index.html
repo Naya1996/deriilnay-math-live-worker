@@ -482,35 +482,92 @@ body.live-mode #rankingList p {
   font-size: 12px;
   line-height: 1.3;
 }
-  /* DERiiLNAY MATH LIVE - LANDSCAPE PRO */
+  
+/* DERiiLNAY LANDSCAPE FINAL FIX */
 
 @media (orientation: landscape) {
+  body.live-mode {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body.live-mode header {
+    padding: 4px;
+  }
+
+  body.live-mode header h1 {
+    font-size: 17px;
+    margin: 2px;
+  }
+
+  body.live-mode header p {
+    display: none;
+  }
+
   body.live-mode .container {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+    grid-template-columns: minmax(0, 1.7fr) minmax(230px, 0.8fr);
     align-items: start;
-    gap: 18px;
-    padding: 12px 20px;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+    margin: 0;
   }
 
   body.live-mode .live-screen {
+    grid-column: 1;
+    grid-row: 1;
     width: 100%;
+    max-width: 100%;
     min-width: 0;
     margin: 0;
+    padding: 12px 8px;
   }
 
   body.live-mode .scoreboard {
+    grid-column: 2;
+    grid-row: 1;
+    position: static;
     width: 100%;
+    max-width: 100%;
     min-width: 0;
-    max-width: none;
     margin: 0;
-    box-sizing: border-box;
+    padding: 10px;
+  }
+
+  body.live-mode .scoreboard h2 {
+    font-size: 15px;
+    margin: 5px;
   }
 
   body.live-mode #rankingList p {
-    font-size: 14px;
+    font-size: 12px;
+    padding: 6px;
+    margin: 3px 0;
+  }
+
+  body.live-mode .question {
+    font-size: clamp(30px, 5vw, 55px);
+    margin: 12px 0;
+  }
+
+  body.live-mode .timer {
+    font-size: 38px;
+  }
+
+  body.live-mode .answer {
+    font-size: 20px;
+    margin: 6px;
+  }
+
+  body.live-mode footer,
+  body.live-mode .control {
+    display: none;
   }
 }
+  
 </style>
 </head>
 
