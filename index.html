@@ -1019,6 +1019,8 @@ async function testServerConnection() {
     result.textContent = "Koneksi gagal: " + error.message;
   }
 }
+  let lastCountdownQuestionId = "";
+let lastCountdownSecond = null;
   async function loadAutomaticQuestion() {
   try {
     const response = await fetch(
