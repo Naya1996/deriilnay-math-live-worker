@@ -1147,30 +1147,6 @@ loadLiveComments();
 setInterval(loadLiveComments, 2000);
 </script>
   <!-- DERiiLNAY MATH LIVE AUDIO SYSTEM -->
-<div id="audioControl" style="
-position:fixed;
-bottom:8px;
-right:8px;
-z-index:99999;
-background:rgba(10,16,35,0.75);
-border:1px solid #00eaff;
-border-radius:20px;
-padding:5px 8px;
-color:white;
-font-family:Arial;
-display:flex;
-align-items:center;
-gap:6px;
-box-shadow:0 0 8px rgba(0,234,255,0.4);
-">
-<button id="soundToggle" onclick="toggleGameSound()"
-style="font-size:11px;padding:5px 8px;border:0;border-radius:15px;">
-🔊 SOUND
-</button>
-<input id="soundVolume" type="range"
-min="0" max="1" step="0.1" value="0.5"
-style="width:55px;">
-</div>
 <script>
 let gameSoundEnabled = true;
 let gameVolume = 0.5;
