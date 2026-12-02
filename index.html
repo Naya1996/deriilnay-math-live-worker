@@ -1069,7 +1069,22 @@ let lastCountdownSecond = null;
     );
 
     document.getElementById("timer").textContent = remaining;
+if (lastCountdownQuestionId !== quiz.question_id) {
+  lastCountdownQuestionId = quiz.question_id;
+  lastCountdownSecond = null;
+}
 
+if (
+  remaining <= 5 &&
+  remaining >= 1 &&
+  remaining !== lastCountdownSecond
+) {
+  lastCountdownSecond = remaining;
+
+  if (typeof playGameSound === "function") {
+    playGameSound("countdown");
+  }
+}
   } catch (error) {
     console.error("Gagal mengambil soal:", error);
   }
