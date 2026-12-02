@@ -841,7 +841,9 @@ if (seconds <= 5 && seconds > 0) {
 }
    if (seconds <= 0) {
   clearInterval(interval);
-
+if (typeof playGameSound === "function") {
+  playGameSound("timeout");
+}
   document.getElementById("status").textContent = "SOAL BERIKUTNYA...";
 
   loadAutomaticQuestion().then(() => {
