@@ -1036,9 +1036,13 @@ async function testServerConnection() {
     const answerEl = document.getElementById("answer");
 
     if (questionEl.dataset.questionId !== quiz.question_id) {
-      questionEl.dataset.questionId = quiz.question_id;
-      questionEl.textContent = quiz.question;
-    }
+  questionEl.dataset.questionId = quiz.question_id;
+  questionEl.textContent = quiz.question;
+
+  if (typeof playGameSound === "function") {
+    playGameSound("question");
+  }
+}
 
     if (quiz.phase === "answer") {
       answerEl.textContent = "JAWABAN: " + quiz.correct_answer;
