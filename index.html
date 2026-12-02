@@ -1118,5 +1118,84 @@ function showComment(comment) {
 loadLiveComments();
 setInterval(loadLiveComments, 2000);
 </script>
+  <!-- DERiiLNAY MATH LIVE AUDIO SYSTEM -->
+<div id="audioControl" style="
+position:fixed;
+bottom:12px;
+left:12px;
+z-index:99999;
+background:#101629;
+border:1px solid #00eaff;
+border-radius:12px;
+padding:10px;
+color:white;
+font-family:Arial;
+box-shadow:0 0 12px #00eaff;
+">
+<button id="soundToggle" onclick="toggleGameSound()">
+🔊 SOUND ON
+</button>
+<input id="soundVolume" type="range"
+min="0" max="1" step="0.1" value="0.5">
+</div>
+
+<script>
+let gameSoundEnabled = true;
+let gameVolume = 0.5;
+let audioContext;
+
+function playGameSound(type) {
+  if (!gameSoundEnabled) return;
+
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  const sounds = {
+    question: [660, 880],
+    correct: [523, 659, 784],
+    wrong: [220, 165],
+    countdown: [880],
+    timeout: [330, 220],
+    leaderboard: [523, 784, 1046]
+  };
+
+  const notes = sounds[type];
+  if (!notes) return;
+
+  notes.forEach((frequency, index) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(gameVolume * 0.15, audioContext.currentTime + index * 0.13);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audioContext.currentTime + index * 0.13 + 0.18
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(audioContext.currentTime + index * 0.13);
+    oscillator.stop(audioContext.currentTime + index * 0.13 + 0.2);
+  });
+}
+
+function toggleGameSound() {
+  gameSoundEnabled = !gameSoundEnabled;
+  document.getElementById("soundToggle").textContent =
+    gameSoundEnabled ? "🔊 SOUND ON" : "🔇 SOUND OFF";
+}
+
+document.getElementById("soundVolume").addEventListener("input", function() {
+  gameVolume = Number(this.value);
+});
+</script>
 </body>
 </html>
