@@ -791,6 +791,7 @@ function getQuestions() {
 }
 
 function displayQuestion() {
+  playGameSound("question");
   const list = getQuestions();
   current = current % list.length;
 
