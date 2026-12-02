@@ -834,7 +834,11 @@ function startTimer() {
   interval = setInterval(() => {
     seconds--;
     document.getElementById("timer").textContent = seconds;
-
+if (seconds <= 5 && seconds > 0) {
+  if (typeof playGameSound === "function") {
+    playGameSound("countdown");
+  }
+}
    if (seconds <= 0) {
   clearInterval(interval);
 
