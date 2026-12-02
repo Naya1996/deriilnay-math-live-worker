@@ -655,12 +655,11 @@ body.live-mode #rankingList p {
 <button id="fullscreenBtn" onclick="toggleFullscreen()" title="Fullscreen" aria-label="Fullscreen">
   ⛶
 </button>
-<div style="text-align:center; padding:15px;">
-  <button onclick="testServerConnection()">
-    TEST KONEKSI SERVER
+<div id="serverControl">
+  <button id="serverBtn" onclick="testServerConnection()"
+    title="Tes koneksi server" aria-label="Tes koneksi server">
+    ⚪
   </button>
-
-  <p id="serverResult">Server belum diuji</p>
 </div>
 <script>
 
