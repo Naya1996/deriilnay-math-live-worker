@@ -991,9 +991,10 @@ document.addEventListener("fullscreenchange", () => {
 });
  
 async function testServerConnection() {
-  const result = document.getElementById("serverResult");
+async function testServerConnection() {
+  const btn = document.getElementById("serverBtn");
 
-  result.textContent = "Menghubungkan ke server...";
+  btn.textContent = "🟡";
 
   try {
     const response = await fetch(
@@ -1012,10 +1013,10 @@ async function testServerConnection() {
 
     const data = await response.json();
 
-    result.textContent = data.message;
+    btn.textContent = response.ok && data.success ? "🟢" : "🔴";
 
   } catch (error) {
-    result.textContent = "Koneksi gagal: " + error.message;
+    btn.textContent = "🔴";
   }
 }
   let lastCountdownQuestionId = "";
